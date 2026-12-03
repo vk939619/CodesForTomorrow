@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+firebase-service-account.json
+coverage/
+.idea/
+.vscode/
+*.tsbuildinfo

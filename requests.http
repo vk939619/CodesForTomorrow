@@ -1,0 +1,91 @@
+### health
+GET http://localhost:3000/health
+
+### create users (if you skipped seed)
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "email": "alice@example.com"
+}
+
+###
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+  "name": "Bob",
+  "email": "bob@example.com"
+}
+
+### list users
+GET http://localhost:3000/user
+
+### create or get direct chat
+POST http://localhost:3000/chat/create
+Content-Type: application/json
+
+{
+  "userAid": "{{aliceId}}",
+  "userBid": "{{bobId}}"
+}
+
+### send message
+POST http://localhost:3000/chat/{{chatId}}/message/send
+Content-Type: application/json
+
+{
+  "senderId": "{{aliceId}}",
+  "text": "hey, you free later?"
+}
+
+### get messages
+GET http://localhost:3000/chat/{{chatId}}/messages?limit=50
+
+### mark read
+POST http://localhost:3000/chat/{{chatId}}/message/{{messageId}}/read
+Content-Type: application/json
+
+{
+  "userId": "{{bobId}}"
+}
+
+### update last seen
+POST http://localhost:3000/chat/{{chatId}}/lastseen
+Content-Type: application/json
+
+{
+  "userId": "{{bobId}}",
+  "messageId": "{{messageId}}"
+}
+
+### list chats for user
+GET http://localhost:3000/user/{{aliceId}}/chats
+
+### create group
+POST http://localhost:3000/chat/group
+Content-Type: application/json
+
+{
+  "name": "weekend plans",
+  "createdBy": "{{aliceId}}",
+  "memberIds": ["{{bobId}}", "{{carolId}}"]
+}
+
+### edit message
+PATCH http://localhost:3000/chat/{{chatId}}/message/{{messageId}}
+Content-Type: application/json
+
+{
+  "userId": "{{aliceId}}",
+  "text": "hey, you free tomorrow?"
+}
+
+### delete message
+DELETE http://localhost:3000/chat/{{chatId}}/message/{{messageId}}
+Content-Type: application/json
+
+{
+  "userId": "{{aliceId}}"
+}
