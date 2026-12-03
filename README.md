@@ -1,6 +1,5 @@
 # Chat Backend (Postgres + Firestore)
 
-Assignment project for a Node.js backend role.
 
 Users & chats live in **PostgreSQL**. Messages, read receipts, and last-seen pointers live in **Firebase Firestore** (or an in-memory mock for local runs).
 
